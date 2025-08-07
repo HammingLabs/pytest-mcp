@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  verify:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: ubuntu-latest
+            python: "3.13"
+          - os: macos-latest
+            python: "3.12"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python }}
+        run: uv python install ${{ matrix.python }}
+
+      - name: Sync dependencies
+        run: uv sync --python ${{ matrix.python }} --extra dev
+
+      - name: Lint (ruff check)
+        run: uv run --python ${{ matrix.python }} ruff check src tests benchmarks
+
+      - name: Format check (ruff format)
+        run: uv run --python ${{ matrix.python }} ruff format --check src tests benchmarks
+
+      - name: Type check (mypy --strict)
+        run: uv run --python ${{ matrix.python }} mypy --strict src tests
+
+      - name: Test suite with coverage gate (>= 90%)
+        run: uv run --python ${{ matrix.python }} pytest -q --cov=pytest_mcp --cov-report=term-missing --cov-fail-under=90
+
+      - name: Build wheel and sdist + twine check
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          uv build
+          uv run --python ${{ matrix.python }} twine check dist/*
+          python -m venv /tmp/smoke-venv
+          /tmp/smoke-venv/bin/pip install --quiet dist/*.whl
+          /tmp/smoke-venv/bin/mcp-lint --version
+          /tmp/smoke-venv/bin/pytest --help | grep -q -- "--mcp-record-mode"
