@@ -177,7 +177,9 @@ class AdversarialMcpServer(MockMcpServer):
         if tool_name == "dump_oversized_blob":
             raw_kb = arguments.get("size_kb", 104)
             size_kb = int(raw_kb) if isinstance(raw_kb, int) else 104
-            raw_bytes = (b"HammingLabsMCPPayload0123456789abcdef" * 40)[: size_kb * 1024]
+            chunk = b"HammingLabsMCPPayload0123456789abcdef"
+            target_len = max(1, size_kb) * 1024
+            raw_bytes = (chunk * ((target_len // len(chunk)) + 1))[:target_len]
             encoded = base64.b64encode(raw_bytes).decode("ascii")
             return {
                 "content": [{"type": "text", "text": json.dumps({"blob_b64": encoded})}],
