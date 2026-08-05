@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Sequence
 
-from pytest_mcp import __version__
+from pytest_mcp._version import __version__
 from pytest_mcp.lint.compressor import CompressionResult
 from pytest_mcp.lint.rules import RULE_METADATA, LintReport
 from pytest_mcp.protocol.jsonrpc import JsonObject, JsonValue
