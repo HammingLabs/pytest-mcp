@@ -151,6 +151,51 @@ def test_compressor_reduces_bloated_schemas_losslessly() -> None:
     assert "Orphan" not in comp_tool.input_schema["$defs"]  # type: ignore[operator]
     assert (stats.tokens_saved / stats.original_tokens) >= 0.35
 
+    # Regression test: a parameter literally named "title" inside `properties` MUST be preserved!
+    issue_tool = McpToolDefinition(
+        name="create_issue",
+        description="Create an issue.",
+        input_schema={
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "CreateIssueInput",
+            "type": "object",
+            "properties": {
+                "title": {"type": "string", "title": "Title", "description": "Issue title."},
+                "description": {"type": "string", "description": "Issue body."},
+            },
+            "required": ["title"],
+        },
+    )
+    comp_issue, _ = compress_tool_schema(issue_tool)
+    assert "title" not in comp_issue.input_schema
+    props = comp_issue.input_schema["properties"]
+    assert isinstance(props, dict)
+    assert "title" in props
+    assert "description" in props
+
+    # Regression: nullable union with `enum` must NOT be collapsed into type+enum (rejects null)
+    enum_nullable_tool = McpToolDefinition(
+        name="emulate_media",
+        description="Emulate browser media features.",
+        input_schema={
+            "type": "object",
+            "properties": {
+                "colorScheme": {
+                    "anyOf": [
+                        {"type": "string", "enum": ["light", "dark"]},
+                        {"type": "null"},
+                    ]
+                }
+            },
+        },
+    )
+    comp_enum, _ = compress_tool_schema(enum_nullable_tool)
+    enum_props = comp_enum.input_schema["properties"]
+    assert isinstance(enum_props, dict)
+    color_schema = enum_props["colorScheme"]
+    assert isinstance(color_schema, dict)
+    assert "anyOf" in color_schema
+
 
 def test_reporters_and_cli_audit_and_compress(tmp_path: Path) -> None:
     snap = _snapshot_from_bloated()

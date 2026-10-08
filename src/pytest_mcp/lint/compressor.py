@@ -65,13 +65,18 @@ class CompressionResult:
         return (self.tokens_saved / self.original_tokens) * 100.0
 
 
-def _strip_metadata(node: JsonValue) -> tuple[JsonValue, bool]:
+_SCHEMA_MAP_KEYS: frozenset[str] = frozenset(
+    {"properties", "patternProperties", "$defs", "definitions", "dependentSchemas"}
+)
+
+
+def _strip_metadata(node: JsonValue, *, is_map_container: bool = False) -> tuple[JsonValue, bool]:
     """Pass 1: Strip validation-inert metadata ($schema, title, $comment) and whitespace."""
     if isinstance(node, list):
         changed = False
         out_list: list[JsonValue] = []
         for item in node:
-            new_item, item_changed = _strip_metadata(item)
+            new_item, item_changed = _strip_metadata(item, is_map_container=False)
             out_list.append(new_item)
             changed = changed or item_changed
         return out_list, changed
@@ -82,16 +87,17 @@ def _strip_metadata(node: JsonValue) -> tuple[JsonValue, bool]:
     changed = False
     out: JsonObject = {}
     for key, val in node.items():
-        if key in {"$schema", "title", "$comment"}:
+        if not is_map_container and key in {"$schema", "title", "$comment"}:
             changed = True
             continue
-        if key == "description" and isinstance(val, str):
+        if not is_map_container and key == "description" and isinstance(val, str):
             compact_desc = _BLANK_LINES_RE.sub("\n\n", _WS_RE.sub(" ", val)).strip()
             if compact_desc != val:
                 changed = True
             out[key] = compact_desc
             continue
-        new_val, val_changed = _strip_metadata(val)
+        child_is_map = (not is_map_container) and (key in _SCHEMA_MAP_KEYS)
+        new_val, val_changed = _strip_metadata(val, is_map_container=child_is_map)
         out[key] = new_val
         changed = changed or val_changed
     return out, changed
@@ -137,9 +143,13 @@ def _collapse_nullable_unions(node: JsonValue) -> tuple[JsonValue, bool]:
         branch_type = branch.get("type")
         if not isinstance(branch_type, str):
             continue
+        branch_keys = set(branch.keys())
+        # Never collapse if branch contains type-agnostic keywords (`enum`, `const`, combinators)
+        # that would erroneously reject `null` after merging into `{"type": [T, "null"]}`.
+        if branch_keys & {"enum", "const", "anyOf", "oneOf", "allOf", "not", "$ref"}:
+            continue
         # Only collapse cleanly when branch keys do not collide with outer keys
         outer_keys = set(working.keys()) - {union_key}
-        branch_keys = set(branch.keys())
         if outer_keys & branch_keys:
             continue
         # Avoid altering validation if outer node already has type/enum/const constraints
