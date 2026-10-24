@@ -1,0 +1,181 @@
+{
+  "audit_name": "Public MCP Server Ecosystem Audit",
+  "description": "Curated registry of popular public MCP servers captured via live JSON-RPC 2.0 initialize + tools/list handshake using pytest-mcp StdioTransport.",
+  "servers": [
+    {
+      "id": "mcp-filesystem",
+      "name": "@modelcontextprotocol/server-filesystem",
+      "category": "official-reference",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/tmp"],
+      "env": {}
+    },
+    {
+      "id": "mcp-memory",
+      "name": "@modelcontextprotocol/server-memory",
+      "category": "official-reference",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-memory"],
+      "env": {}
+    },
+    {
+      "id": "mcp-sequential-thinking",
+      "name": "@modelcontextprotocol/server-sequential-thinking",
+      "category": "official-reference",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "env": {}
+    },
+    {
+      "id": "mcp-everything",
+      "name": "@modelcontextprotocol/server-everything",
+      "category": "official-reference",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-everything"],
+      "env": {}
+    },
+    {
+      "id": "mcp-github",
+      "name": "@modelcontextprotocol/server-github",
+      "category": "developer-tools",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
+      "env": {"GITHUB_PERSONAL_ACCESS_TOKEN": "${DUMMY_GITHUB_TOKEN}"}
+    },
+    {
+      "id": "mcp-gitlab",
+      "name": "@modelcontextprotocol/server-gitlab",
+      "category": "developer-tools",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-gitlab"],
+      "env": {"GITLAB_PERSONAL_ACCESS_TOKEN": "${DUMMY_GITLAB_TOKEN}"}
+    },
+    {
+      "id": "mcp-postgres",
+      "name": "@modelcontextprotocol/server-postgres",
+      "category": "databases",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-postgres", "postgresql://user:pass@127.0.0.1:5432/db"],
+      "env": {}
+    },
+    {
+      "id": "mcp-brave-search",
+      "name": "@modelcontextprotocol/server-brave-search",
+      "category": "search",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-brave-search"],
+      "env": {"BRAVE_API_KEY": "BSA_dummy_key_0000000000"}
+    },
+    {
+      "id": "mcp-slack",
+      "name": "@modelcontextprotocol/server-slack",
+      "category": "communication",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-slack"],
+      "env": {"SLACK_BOT_TOKEN": "${DUMMY_SLACK_TOKEN}", "SLACK_TEAM_ID": "T00000000"}
+    },
+    {
+      "id": "mcp-puppeteer",
+      "name": "@modelcontextprotocol/server-puppeteer",
+      "category": "browser-automation",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-puppeteer"],
+      "env": {}
+    },
+    {
+      "id": "playwright-mcp",
+      "name": "@playwright/mcp",
+      "category": "browser-automation",
+      "command": ["npx", "-y", "@playwright/mcp"],
+      "env": {}
+    },
+    {
+      "id": "context7-mcp",
+      "name": "@upstash/context7-mcp",
+      "category": "developer-tools",
+      "command": ["npx", "-y", "@upstash/context7-mcp"],
+      "env": {}
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "chrome-devtools-mcp",
+      "category": "browser-automation",
+      "command": ["npx", "-y", "chrome-devtools-mcp"],
+      "env": {}
+    },
+    {
+      "id": "mcp-time",
+      "name": "mcp-server-time",
+      "category": "official-reference",
+      "command": ["uvx", "mcp-server-time"],
+      "env": {}
+    },
+    {
+      "id": "mcp-fetch",
+      "name": "mcp-server-fetch",
+      "category": "official-reference",
+      "command": ["uvx", "mcp-server-fetch"],
+      "env": {}
+    },
+    {
+      "id": "mcp-git",
+      "name": "mcp-server-git",
+      "category": "developer-tools",
+      "command": ["uvx", "mcp-server-git", "--repository", "."],
+      "env": {}
+    },
+    {
+      "id": "mcp-sqlite",
+      "name": "mcp-server-sqlite",
+      "category": "databases",
+      "command": ["uvx", "mcp-server-sqlite", "--db-path", "/tmp/pytest_mcp_audit.db"],
+      "env": {}
+    },
+    {
+      "id": "notion-mcp",
+      "name": "@notionhq/notion-mcp-server",
+      "category": "productivity",
+      "command": ["npx", "-y", "@notionhq/notion-mcp-server"],
+      "env": {"OPENAPI_MCP_HEADERS": "{\"Authorization\": \"Bearer ntn_dummy00000000000000000\", \"Notion-Version\": \"2022-06-28\"}"}
+    },
+    {
+      "id": "stripe-mcp",
+      "name": "@stripe/mcp",
+      "category": "payments",
+      "command": ["npx", "-y", "@stripe/mcp", "--tools=all", "--api-key=${DUMMY_STRIPE_KEY}"],
+      "env": {}
+    },
+    {
+      "id": "cloudflare-docs-mcp",
+      "name": "@cloudflare/mcp-server-cloudflare",
+      "category": "cloud",
+      "command": ["npx", "-y", "@cloudflare/mcp-server-cloudflare"],
+      "env": {}
+    },
+    {
+      "id": "supabase-mcp",
+      "name": "@supabase/mcp-server-supabase",
+      "category": "databases",
+      "command": ["npx", "-y", "@supabase/mcp-server-supabase", "--access-token=${DUMMY_SUPABASE_TOKEN}"],
+      "env": {}
+    },
+    {
+      "id": "firecrawl-mcp",
+      "name": "firecrawl-mcp",
+      "category": "search",
+      "command": ["npx", "-y", "firecrawl-mcp"],
+      "env": {"FIRECRAWL_API_KEY": "fc-dummy00000000000000000000"}
+    },
+    {
+      "id": "linear-mcp",
+      "name": "mcp-linear",
+      "category": "productivity",
+      "command": ["npx", "-y", "mcp-linear"],
+      "env": {"LINEAR_API_KEY": "lin_api_dummy0000000000000000"}
+    },
+    {
+      "id": "sentry-mcp",
+      "name": "@sentry/mcp-server",
+      "category": "observability",
+      "command": ["npx", "-y", "@sentry/mcp-server", "--access-token=sntrys_dummy0000000000000000"],
+      "env": {}
+    },
+    {
+      "id": "desktop-commander-mcp",
+      "name": "@wonderwhy-er/desktop-commander",
+      "category": "developer-tools",
+      "command": ["npx", "-y", "@wonderwhy-er/desktop-commander"],
+      "env": {}
+    }
+  ]
+}
