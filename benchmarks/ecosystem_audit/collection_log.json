@@ -1,0 +1,227 @@
+{
+  "attempted": 25,
+  "captured": 22,
+  "collected_at": "2026-12-21T01:43:23Z",
+  "results": [
+    {
+      "category": "official-reference",
+      "id": "mcp-filesystem",
+      "name": "@modelcontextprotocol/server-filesystem",
+      "server_name": "secure-filesystem-server",
+      "snapshot_file": "mcp-filesystem.json",
+      "status": "captured",
+      "tool_count": 18
+    },
+    {
+      "category": "official-reference",
+      "id": "mcp-memory",
+      "name": "@modelcontextprotocol/server-memory",
+      "server_name": "memory-server",
+      "snapshot_file": "mcp-memory.json",
+      "status": "captured",
+      "tool_count": 9
+    },
+    {
+      "category": "official-reference",
+      "id": "mcp-sequential-thinking",
+      "name": "@modelcontextprotocol/server-sequential-thinking",
+      "server_name": "sequential-thinking-server",
+      "snapshot_file": "mcp-sequential-thinking.json",
+      "status": "captured",
+      "tool_count": 1
+    },
+    {
+      "category": "official-reference",
+      "id": "mcp-everything",
+      "name": "@modelcontextprotocol/server-everything",
+      "server_name": "mcp-servers/everything",
+      "snapshot_file": "mcp-everything.json",
+      "status": "captured",
+      "tool_count": 16
+    },
+    {
+      "category": "developer-tools",
+      "id": "mcp-github",
+      "name": "@modelcontextprotocol/server-github",
+      "server_name": "github-mcp-server",
+      "snapshot_file": "mcp-github.json",
+      "status": "captured",
+      "tool_count": 26
+    },
+    {
+      "category": "developer-tools",
+      "id": "mcp-gitlab",
+      "name": "@modelcontextprotocol/server-gitlab",
+      "server_name": "gitlab-mcp-server",
+      "snapshot_file": "mcp-gitlab.json",
+      "status": "captured",
+      "tool_count": 9
+    },
+    {
+      "category": "databases",
+      "id": "mcp-postgres",
+      "name": "@modelcontextprotocol/server-postgres",
+      "server_name": "example-servers/postgres",
+      "snapshot_file": "mcp-postgres.json",
+      "status": "captured",
+      "tool_count": 1
+    },
+    {
+      "category": "search",
+      "id": "mcp-brave-search",
+      "name": "@modelcontextprotocol/server-brave-search",
+      "server_name": "example-servers/brave-search",
+      "snapshot_file": "mcp-brave-search.json",
+      "status": "captured",
+      "tool_count": 2
+    },
+    {
+      "category": "communication",
+      "id": "mcp-slack",
+      "name": "@modelcontextprotocol/server-slack",
+      "server_name": "Slack MCP Server",
+      "snapshot_file": "mcp-slack.json",
+      "status": "captured",
+      "tool_count": 8
+    },
+    {
+      "category": "browser-automation",
+      "id": "mcp-puppeteer",
+      "name": "@modelcontextprotocol/server-puppeteer",
+      "server_name": "example-servers/puppeteer",
+      "snapshot_file": "mcp-puppeteer.json",
+      "status": "captured",
+      "tool_count": 7
+    },
+    {
+      "category": "browser-automation",
+      "id": "playwright-mcp",
+      "name": "@playwright/mcp",
+      "server_name": "Playwright",
+      "snapshot_file": "playwright-mcp.json",
+      "status": "captured",
+      "tool_count": 25
+    },
+    {
+      "category": "developer-tools",
+      "id": "context7-mcp",
+      "name": "@upstash/context7-mcp",
+      "server_name": "Context7",
+      "snapshot_file": "context7-mcp.json",
+      "status": "captured",
+      "tool_count": 2
+    },
+    {
+      "category": "browser-automation",
+      "id": "chrome-devtools-mcp",
+      "name": "chrome-devtools-mcp",
+      "server_name": "chrome_devtools",
+      "snapshot_file": "chrome-devtools-mcp.json",
+      "status": "captured",
+      "tool_count": 38
+    },
+    {
+      "category": "official-reference",
+      "id": "mcp-time",
+      "name": "mcp-server-time",
+      "server_name": "mcp-time",
+      "snapshot_file": "mcp-time.json",
+      "status": "captured",
+      "tool_count": 3
+    },
+    {
+      "category": "official-reference",
+      "id": "mcp-fetch",
+      "name": "mcp-server-fetch",
+      "server_name": "mcp-fetch",
+      "snapshot_file": "mcp-fetch.json",
+      "status": "captured",
+      "tool_count": 1
+    },
+    {
+      "category": "developer-tools",
+      "id": "mcp-git",
+      "name": "mcp-server-git",
+      "server_name": "mcp-git",
+      "snapshot_file": "mcp-git.json",
+      "status": "captured",
+      "tool_count": 15
+    },
+    {
+      "category": "databases",
+      "id": "mcp-sqlite",
+      "name": "mcp-server-sqlite",
+      "reason": "MCP stdio server closed stdout unexpectedly (upstream mcp-server-sqlite startup error on Python 3.13)",
+      "status": "skipped"
+    },
+    {
+      "category": "productivity",
+      "id": "notion-mcp",
+      "name": "@notionhq/notion-mcp-server",
+      "server_name": "Notion API",
+      "snapshot_file": "notion-mcp.json",
+      "status": "captured",
+      "tool_count": 24
+    },
+    {
+      "category": "payments",
+      "id": "stripe-mcp",
+      "name": "@stripe/mcp",
+      "reason": "Timed out waiting 45.0s for MCP response to initialize",
+      "status": "skipped"
+    },
+    {
+      "category": "cloud",
+      "id": "cloudflare-docs-mcp",
+      "name": "@cloudflare/mcp-server-cloudflare",
+      "reason": "MCP stdio server closed stdout unexpectedly (stderr: [DEBUG 2026-12-21T01:42:42.447Z] Uncaught exception: Error: Unknown command: undefined. Expected 'init' or 'run'.)",
+      "status": "skipped"
+    },
+    {
+      "category": "databases",
+      "id": "supabase-mcp",
+      "name": "@supabase/mcp-server-supabase",
+      "server_name": "supabase",
+      "snapshot_file": "supabase-mcp.json",
+      "status": "captured",
+      "tool_count": 37
+    },
+    {
+      "category": "search",
+      "id": "firecrawl-mcp",
+      "name": "firecrawl-mcp",
+      "server_name": "firecrawl-fastmcp",
+      "snapshot_file": "firecrawl-mcp.json",
+      "status": "captured",
+      "tool_count": 43
+    },
+    {
+      "category": "productivity",
+      "id": "linear-mcp",
+      "name": "mcp-linear",
+      "server_name": "linear-mcp-server",
+      "snapshot_file": "linear-mcp.json",
+      "status": "captured",
+      "tool_count": 5
+    },
+    {
+      "category": "observability",
+      "id": "sentry-mcp",
+      "name": "@sentry/mcp-server",
+      "server_name": "Sentry MCP",
+      "snapshot_file": "sentry-mcp.json",
+      "status": "captured",
+      "tool_count": 86
+    },
+    {
+      "category": "developer-tools",
+      "id": "desktop-commander-mcp",
+      "name": "@wonderwhy-er/desktop-commander",
+      "server_name": "desktop-commander",
+      "snapshot_file": "desktop-commander-mcp.json",
+      "status": "captured",
+      "tool_count": 25
+    }
+  ],
+  "skipped": 3
+}

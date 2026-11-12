@@ -1,0 +1,25 @@
+{
+  "capture_method": "live_stdio_tools_list",
+  "captured_at": "2026-12-21T01:42:30Z",
+  "category": "databases",
+  "package": "@modelcontextprotocol/server-postgres",
+  "protocolVersion": "2024-11-05",
+  "server": {
+    "name": "example-servers/postgres",
+    "version": "0.1.0"
+  },
+  "tools": [
+    {
+      "description": "Run a read-only SQL query",
+      "inputSchema": {
+        "properties": {
+          "sql": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "query"
+    }
+  ]
+}

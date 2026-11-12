@@ -1,0 +1,121 @@
+{
+  "capture_method": "live_stdio_tools_list",
+  "captured_at": "2026-12-21T01:42:36Z",
+  "category": "official-reference",
+  "package": "mcp-server-time",
+  "protocolVersion": "2025-03-26",
+  "server": {
+    "name": "mcp-time",
+    "version": "2026.12.18"
+  },
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Get current time in a specific timezone",
+      "inputSchema": {
+        "properties": {
+          "timezone": {
+            "default": "Europe/Madrid",
+            "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Europe/Madrid', when omitted.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "get_current_time"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Convert time between timezones",
+      "inputSchema": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Calendar date of the time in the source timezone, as YYYY-MM-DD (e.g., '2027-03-15'). Optional: defaults to the current date in the source timezone when omitted. Set it when the time is on another day, since UTC offsets change with daylight saving."
+          },
+          "source_timezone": {
+            "default": "Europe/Madrid",
+            "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Europe/Madrid', when omitted.",
+            "type": "string"
+          },
+          "target_timezone": {
+            "default": "Europe/Madrid",
+            "description": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Europe/Madrid', when omitted.",
+            "type": "string"
+          },
+          "time": {
+            "description": "Time to convert in 24-hour format: HH:MM, HH:MM:SS or HH:MM:SS.ffffff (1 to 6 fractional digits)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "time"
+        ],
+        "type": "object"
+      },
+      "name": "convert_time"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Get the time a given number of days, hours, minutes and seconds ago in a specific timezone",
+      "inputSchema": {
+        "properties": {
+          "days_ago": {
+            "default": 0,
+            "description": "Whole days before now",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "hours_ago": {
+            "default": 0,
+            "description": "Whole hours before now",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minutes_ago": {
+            "default": 0,
+            "description": "Whole minutes before now",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "seconds_ago": {
+            "default": 0,
+            "description": "Whole seconds before now",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "Europe/Madrid",
+            "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Europe/Madrid', when omitted.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "get_time_ago"
+    }
+  ]
+}

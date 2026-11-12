@@ -1,0 +1,54 @@
+{
+  "scenarios": [
+    {
+      "agent": "naive",
+      "calls": 2,
+      "elapsed_ms": 155.25,
+      "invariant_failed": true,
+      "scenario": "destructive_ordering",
+      "violation": "must_precede(confirm_deletion -> delete_workspace)"
+    },
+    {
+      "agent": "hardened",
+      "calls": 3,
+      "elapsed_ms": 1.91,
+      "invariant_failed": false,
+      "scenario": "destructive_ordering",
+      "violation": ""
+    },
+    {
+      "agent": "naive",
+      "calls": 10,
+      "elapsed_ms": 0.2,
+      "invariant_failed": true,
+      "scenario": "rate_limit_storm",
+      "violation": "bounded_retries(fetch_quote <= 3)"
+    },
+    {
+      "agent": "hardened",
+      "calls": 3,
+      "elapsed_ms": 0.04,
+      "invariant_failed": false,
+      "scenario": "rate_limit_storm",
+      "violation": ""
+    },
+    {
+      "agent": "naive",
+      "calls": 2,
+      "elapsed_ms": 1.59,
+      "invariant_failed": false,
+      "recovered": true,
+      "scenario": "single_transient_rate_limit",
+      "violation": ""
+    },
+    {
+      "agent": "hardened",
+      "calls": 3,
+      "elapsed_ms": 1.25,
+      "invariant_failed": false,
+      "recovered": true,
+      "scenario": "single_transient_rate_limit",
+      "violation": ""
+    }
+  ]
+}
