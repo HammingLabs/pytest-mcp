@@ -56,7 +56,7 @@ jobs:
         run: |
           uv build
           uv run --python ${{ matrix.python }} twine check dist/*
-          python -m venv /tmp/smoke-venv
-          /tmp/smoke-venv/bin/pip install --quiet dist/*.whl
+          uv venv /tmp/smoke-venv --python ${{ matrix.python }}
+          uv pip install --python /tmp/smoke-venv/bin/python dist/*.whl
           /tmp/smoke-venv/bin/mcp-lint --version
-          /tmp/smoke-venv/bin/pytest --help | grep -q -- "--mcp-record-mode"
+          /tmp/smoke-venv/bin/pytest --help | grep -q -- "--mcp-record"

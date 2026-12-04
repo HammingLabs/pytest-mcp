@@ -11,6 +11,7 @@ from typing import Literal, cast
 
 import click
 
+from pytest_mcp._version import __version__
 from pytest_mcp.errors import PytestMcpError
 from pytest_mcp.lint.compressor import compress_snapshot
 from pytest_mcp.lint.reporters import (
@@ -54,6 +55,7 @@ def _load_snapshots_from_source(
 
 
 @click.group()
+@click.version_option(version=__version__, prog_name="mcp-lint")
 def main() -> None:
     """Audit MCP tool context-window bloat and losslessly compress JSON Schemas."""
 
