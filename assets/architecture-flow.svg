@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-label="pytest-mcp middleware pipeline: Agent -> Tracing -> Chaos -> VCR/Redactor -> Cassette or Server, plus LTL_f verifier and mcp-lint">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .title { font: 600 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .box-accent { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.4; }
+      .box-teal { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.4; }
+      .box-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
+      .hdr { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #475569; }
+      .mono { font: 500 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1e40af; }
+      .line { stroke: #475569; stroke-width: 1.5; fill: none; }
+      .line-teal { stroke: #0d9488; stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="839" height="249" rx="10" class="bg"/>
+  <text x="24" y="28" class="title">How pytest-mcp Intercepts, Fault-Tests, and Verifies Every MCP Trajectory</text>
+
+  <!-- Main horizontal pipeline -->
+  <rect x="24" y="50" width="132" height="72" rx="8" class="box"/>
+  <text x="90" y="75" text-anchor="middle" class="hdr">Agent / Test</text>
+  <text x="90" y="92" text-anchor="middle" class="sub">JSON-RPC 2.0</text>
+  <text x="90" y="107" text-anchor="middle" class="mono">tools/call</text>
+
+  <line x1="156" y1="86" x2="184" y2="86" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="188" y="50" width="142" height="72" rx="8" class="box-accent"/>
+  <text x="259" y="74" text-anchor="middle" class="hdr">TracingTransport</text>
+  <text x="259" y="91" text-anchor="middle" class="sub">Logs step, args, bytes</text>
+  <text x="259" y="106" text-anchor="middle" class="mono">mcp_trace</text>
+
+  <line x1="330" y1="86" x2="358" y2="86" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="362" y="50" width="142" height="72" rx="8" class="box-amber"/>
+  <text x="433" y="74" text-anchor="middle" class="hdr">ChaosTransport</text>
+  <text x="433" y="91" text-anchor="middle" class="sub">8 deterministic faults</text>
+  <text x="433" y="106" text-anchor="middle" class="mono">mcp_chaos</text>
+
+  <line x1="504" y1="86" x2="532" y2="86" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="536" y="50" width="146" height="72" rx="8" class="box-accent"/>
+  <text x="609" y="74" text-anchor="middle" class="hdr">VcrTransport</text>
+  <text x="609" y="91" text-anchor="middle" class="sub">Fail-closed redactor</text>
+  <text x="609" y="106" text-anchor="middle" class="mono">mcp_vcr</text>
+
+  <line x1="682" y1="74" x2="710" y2="74" class="line" marker-end="url(#arrow)"/>
+  <line x1="682" y1="100" x2="710" y2="100" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Right endpoints -->
+  <rect x="714" y="48" width="104" height="36" rx="6" class="box-teal"/>
+  <text x="766" y="64" text-anchor="middle" class="hdr">Cassette</text>
+  <text x="766" y="77" text-anchor="middle" class="sub">Offline (&lt;50ms)</text>
+
+  <rect x="714" y="90" width="104" height="36" rx="6" class="box"/>
+  <text x="766" y="106" text-anchor="middle" class="hdr">Live Server</text>
+  <text x="766" y="119" text-anchor="middle" class="sub">stdio / HTTP</text>
+
+  <!-- Bottom branch 1: LTL_f & SafetyDFA Verifier -->
+  <path d="M 259 122 L 259 162" class="line-teal" marker-end="url(#arrow-teal)"/>
+  <rect x="24" y="166" width="440" height="64" rx="8" class="box-teal"/>
+  <text x="42" y="188" class="hdr">Formal Invariant Verifier (mcp_invariants)</text>
+  <text x="42" y="205" class="sub">Evaluates bounded LTL_f (O(|phi|*n) DP) and SafetyDFA on test teardown.</text>
+  <text x="42" y="220" class="sub">On failure, prints exact step witness and ASCII trajectory timeline diff.</text>
+
+  <!-- Bottom branch 2: Static mcp-lint -->
+  <rect x="484" y="166" width="334" height="64" rx="8" class="box"/>
+  <text x="502" y="188" class="hdr">Static Schema Linter &amp; Compressor (mcp-lint)</text>
+  <text x="502" y="205" class="sub">15 rules (MCP001-MCP015), SARIF 2.1.0, ambiguity score,</text>
+  <text x="502" y="220" class="sub">and 4-pass lossless AST compression with Pass 5 proof.</text>
+</svg>
