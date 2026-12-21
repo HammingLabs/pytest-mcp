@@ -35,6 +35,7 @@ def _get_tiktoken_encoding(name: str) -> tiktoken.Encoding:
     return tiktoken.get_encoding(name)
 
 
+@lru_cache(maxsize=4096)
 def count_tokens(text: str, tokenizer: TokenizerName = "o200k_base") -> int:
     """Count tokens for text using exact tiktoken BPE or calibrated estimator."""
     if not text:

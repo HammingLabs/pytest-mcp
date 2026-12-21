@@ -246,8 +246,9 @@ def test_lint_performance_100_tools_under_250ms() -> None:
         for i in range(100)
     )
     snap_100 = McpServerSnapshot(server_name="perf-100", tools=tools_100)
-    # Warm up tiktoken encoding cache once
-    _ = count_tokens("warmup")
+    # Warm up both tiktoken BPE encodings before measuring
+    _ = count_tokens("warmup", "o200k_base")
+    _ = count_tokens("warmup", "cl100k_base")
     t0 = time.perf_counter()
     _ = lint_snapshot(snap_100, config=LintConfig())
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
