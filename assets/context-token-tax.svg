@@ -1,95 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="840" height="320" role="img" aria-label="Measured o200k_base token footprint across top live-captured public MCP servers before and after lossless compression">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 326" width="840" height="326" role="img" aria-label="Measured o200k_base token footprint across top live-captured public MCP servers before and after lossless compression">
   <defs>
     <style>
       .bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
       .title { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
       .subtitle { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #475569; }
-      .label { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1e293b; }
-      .val { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
-      .val-sub { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0d9488; }
+      .label { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1e293b; }
+      .val { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0f172a; }
+      .val-sub { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0d9488; }
       .axis { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #64748b; }
       .grid { stroke: #f1f5f9; stroke-width: 1; }
       .budget { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 4 3; }
-      .budget-lbl { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #dc2626; }
+      .budget-lbl { font: 600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #dc2626; }
       .bar-raw { fill: #cbd5e1; }
       .bar-comp { fill: #1d4ed8; }
-      .bar-saved { fill: #0d9488; }
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="839" height="319" rx="10" class="bg"/>
-  <text x="24" y="30" class="title">Live-Captured Public MCP Server Context Tax (o200k_base Tokens / Turn)</text>
-  <text x="24" y="48" class="subtitle">Top 8 of 22 live-captured servers via tools/list. Gray = original manifest; blue = after lossless AST compression.</text>
+  <rect x="0.5" y="0.5" width="839" height="325" rx="10" class="bg"/>
+  <text x="24" y="29" class="title">Live-Captured Public MCP Server Context Tax (o200k_base Tokens / Turn)</text>
+  <text x="24" y="47" class="subtitle">Top 8 of 22 live-captured servers via tools/list. Gray = original manifest; blue = after lossless AST compression.</text>
 
   <!-- Legend -->
-  <rect x="598" y="21" width="12" height="10" rx="2" class="bar-raw"/>
-  <text x="615" y="30" class="axis">Original</text>
-  <rect x="668" y="21" width="12" height="10" rx="2" class="bar-comp"/>
-  <text x="685" y="30" class="axis">Lossless Compressed</text>
+  <rect x="576" y="20" width="12" height="10" rx="2" class="bar-raw"/>
+  <text x="593" y="29" class="axis">Original</text>
+  <rect x="648" y="20" width="12" height="10" rx="2" class="bar-comp"/>
+  <text x="665" y="29" class="axis">Lossless Compressed</text>
 
-  <!-- Plot area: x=245 to x=725 (width=480 for 40,000 tokens -> 0.012 px/token) -->
-  <line x1="245" y1="68" x2="245" y2="280" stroke="#cbd5e1" stroke-width="1"/>
-  <line x1="365" y1="68" x2="365" y2="280" class="grid"/>
-  <line x1="485" y1="68" x2="485" y2="280" class="grid"/>
-  <line x1="605" y1="68" x2="605" y2="280" class="grid"/>
-  <line x1="725" y1="68" x2="725" y2="280" class="grid"/>
+  <!-- Plot area: x=268 to x=668 (width=400 for 40,000 tokens -> 0.01 px/token); values sit cleanly at x=682..820 -->
+  <line x1="268" y1="70" x2="268" y2="288" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="368" y1="70" x2="368" y2="288" class="grid"/>
+  <line x1="468" y1="70" x2="468" y2="288" class="grid"/>
+  <line x1="568" y1="70" x2="568" y2="288" class="grid"/>
+  <line x1="668" y1="70" x2="668" y2="288" class="grid"/>
 
-  <!-- 8,000 token MCP001 budget line: x = 245 + 8000*0.012 = 341 -->
-  <line x1="341" y1="68" x2="341" y2="286" class="budget"/>
-  <text x="345" y="79" class="budget-lbl">8,000 tok budget (MCP001)</text>
+  <!-- 8,000 token MCP001 budget line: x = 268 + 80 = 348 (drawn behind bars, zero label overlap!) -->
+  <line x1="348" y1="70" x2="348" y2="292" class="budget"/>
+  <text x="353" y="80" class="budget-lbl">8,000 tok budget (MCP001)</text>
 
   <!-- Row 1: @sentry/mcp-server (39,557 -> 36,950) -->
-  <text x="237" y="102" text-anchor="end" class="label">@sentry/mcp-server</text>
-  <rect x="245" y="88" width="474.7" height="16" rx="3" class="bar-raw"/>
-  <rect x="245" y="88" width="443.4" height="16" rx="3" class="bar-comp"/>
-  <text x="726" y="100" class="val">39,557 <tspan class="val-sub">(-6.6%)</tspan></text>
+  <text x="260" y="105" text-anchor="end" class="label">@sentry/mcp-server</text>
+  <rect x="268" y="92" width="395.6" height="15" rx="3" class="bar-raw"/>
+  <rect x="268" y="92" width="369.5" height="15" rx="3" class="bar-comp"/>
+  <text x="820" y="104" text-anchor="end" class="val">39,557 <tspan class="val-sub">-6.6%</tspan></text>
 
   <!-- Row 2: firecrawl-mcp (25,199 -> 24,554) -->
-  <text x="237" y="128" text-anchor="end" class="label">firecrawl-mcp</text>
-  <rect x="245" y="114" width="302.4" height="16" rx="3" class="bar-raw"/>
-  <rect x="245" y="114" width="294.6" height="16" rx="3" class="bar-comp"/>
-  <text x="554" y="126" class="val">25,199 <tspan class="val-sub">(-2.6%)</tspan></text>
+  <text x="260" y="131" text-anchor="end" class="label">firecrawl-mcp</text>
+  <rect x="268" y="118" width="252.0" height="15" rx="3" class="bar-raw"/>
+  <rect x="268" y="118" width="245.5" height="15" rx="3" class="bar-comp"/>
+  <text x="820" y="130" text-anchor="end" class="val">25,199 <tspan class="val-sub">-2.6%</tspan></text>
 
   <!-- Row 3: @notionhq/notion-mcp-server (17,475 -> 5,034) -->
-  <text x="237" y="154" text-anchor="end" class="label">@notionhq/notion-mcp</text>
-  <rect x="245" y="140" width="209.7" height="16" rx="3" class="bar-raw"/>
-  <rect x="245" y="140" width="60.4" height="16" rx="3" class="bar-saved"/>
-  <text x="462" y="152" class="val">17,475 -> 5,034 <tspan class="val-sub">(-71.2%)</tspan></text>
+  <text x="260" y="157" text-anchor="end" class="label">@notionhq/notion-mcp-server</text>
+  <rect x="268" y="144" width="174.8" height="15" rx="3" class="bar-raw"/>
+  <rect x="268" y="144" width="50.3" height="15" rx="3" class="bar-comp"/>
+  <text x="820" y="156" text-anchor="end" class="val">17,475 <tspan class="val-sub">-71.2%</tspan></text>
 
-  <!-- Row 4: desktop-commander (8,778 -> 7,920) -->
-  <text x="237" y="180" text-anchor="end" class="label">desktop-commander</text>
-  <rect x="245" y="166" width="105.3" height="16" rx="3" class="bar-raw"/>
-  <rect x="245" y="166" width="95.0" height="16" rx="3" class="bar-comp"/>
-  <text x="357" y="178" class="val">8,778 <tspan class="val-sub">(-9.8%)</tspan></text>
+  <!-- Row 4: @wonderwhy-er/desktop-commander (8,778 -> 7,920) -->
+  <text x="260" y="183" text-anchor="end" class="label">@wonderwhy-er/desktop-cmd</text>
+  <rect x="268" y="170" width="87.8" height="15" rx="3" class="bar-raw"/>
+  <rect x="268" y="170" width="79.2" height="15" rx="3" class="bar-comp"/>
+  <text x="820" y="182" text-anchor="end" class="val">8,778 <tspan class="val-sub">-9.8%</tspan></text>
 
   <!-- Row 5: chrome-devtools-mcp (8,116 -> 7,469) -->
-  <text x="237" y="206" text-anchor="end" class="label">chrome-devtools-mcp</text>
-  <rect x="245" y="192" width="97.4" height="16" rx="3" class="bar-raw"/>
-  <rect x="245" y="192" width="89.6" height="16" rx="3" class="bar-comp"/>
-  <text x="349" y="204" class="val">8,116 <tspan class="val-sub">(-8.0%)</tspan></text>
+  <text x="260" y="209" text-anchor="end" class="label">chrome-devtools-mcp</text>
+  <rect x="268" y="196" width="81.2" height="15" rx="3" class="bar-raw"/>
+  <rect x="268" y="196" width="74.7" height="15" rx="3" class="bar-comp"/>
+  <text x="820" y="208" text-anchor="end" class="val">8,116 <tspan class="val-sub">-8.0%</tspan></text>
 
-  <!-- Row 6: supabase-mcp (7,533 -> 6,875) -->
-  <text x="237" y="232" text-anchor="end" class="label">@supabase/mcp-server</text>
-  <rect x="245" y="218" width="90.4" height="16" rx="3" class="bar-raw"/>
-  <rect x="245" y="218" width="82.5" height="16" rx="3" class="bar-comp"/>
-  <text x="342" y="230" class="val">7,533 <tspan class="val-sub">(-8.7%)</tspan></text>
+  <!-- Row 6: @supabase/mcp-server-supabase (7,533 -> 6,875) -->
+  <text x="260" y="235" text-anchor="end" class="label">@supabase/mcp-server-supabase</text>
+  <rect x="268" y="222" width="75.3" height="15" rx="3" class="bar-raw"/>
+  <rect x="268" y="222" width="68.8" height="15" rx="3" class="bar-comp"/>
+  <text x="820" y="234" text-anchor="end" class="val">7,533 <tspan class="val-sub">-8.7%</tspan></text>
 
   <!-- Row 7: @playwright/mcp (4,186 -> 3,761) -->
-  <text x="237" y="258" text-anchor="end" class="label">@playwright/mcp</text>
-  <rect x="245" y="244" width="50.2" height="16" rx="3" class="bar-raw"/>
-  <rect x="245" y="244" width="45.1" height="16" rx="3" class="bar-comp"/>
-  <text x="302" y="256" class="val">4,186 <tspan class="val-sub">(-10.2%)</tspan></text>
+  <text x="260" y="261" text-anchor="end" class="label">@playwright/mcp</text>
+  <rect x="268" y="248" width="41.9" height="15" rx="3" class="bar-raw"/>
+  <rect x="268" y="248" width="37.6" height="15" rx="3" class="bar-comp"/>
+  <text x="820" y="260" text-anchor="end" class="val">4,186 <tspan class="val-sub">-10.2%</tspan></text>
 
-  <!-- Row 8: server-github (3,665 -> 3,275) -->
-  <text x="237" y="282" text-anchor="end" class="label">mcp-server-github</text>
-  <rect x="245" y="268" width="44.0" height="16" rx="3" class="bar-raw"/>
-  <rect x="245" y="268" width="39.3" height="16" rx="3" class="bar-comp"/>
-  <text x="296" y="280" class="val">3,665 <tspan class="val-sub">(-10.6%)</tspan></text>
+  <!-- Row 8: @modelcontextprotocol/server-github (3,665 -> 3,275) -->
+  <text x="260" y="285" text-anchor="end" class="label">@mcp/server-github</text>
+  <rect x="268" y="272" width="36.7" height="15" rx="3" class="bar-raw"/>
+  <rect x="268" y="272" width="32.8" height="15" rx="3" class="bar-comp"/>
+  <text x="820" y="284" text-anchor="end" class="val">3,665 <tspan class="val-sub">-10.6%</tspan></text>
 
   <!-- X-axis ticks -->
-  <text x="245" y="302" text-anchor="middle" class="axis">0</text>
-  <text x="365" y="302" text-anchor="middle" class="axis">10k</text>
-  <text x="485" y="302" text-anchor="middle" class="axis">20k</text>
-  <text x="605" y="302" text-anchor="middle" class="axis">30k</text>
-  <text x="725" y="302" text-anchor="middle" class="axis">40k tokens</text>
+  <text x="268" y="308" text-anchor="middle" class="axis">0</text>
+  <text x="368" y="308" text-anchor="middle" class="axis">10k</text>
+  <text x="468" y="308" text-anchor="middle" class="axis">20k</text>
+  <text x="568" y="308" text-anchor="middle" class="axis">30k</text>
+  <text x="668" y="308" text-anchor="middle" class="axis">40k tokens</text>
 </svg>

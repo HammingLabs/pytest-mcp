@@ -96,7 +96,11 @@ async def test_workspace_deletion_is_safe_under_rate_limits(
     mcp_vcr, mcp_chaos, mcp_invariants
 ):
     # Inject a deterministic HTTP/JSON-RPC rate limit on call #1
-    mcp_chaos.inject(RateLimitFault(retry_after_ms=250), trigger=AtCall(1), tool="get_workspace")
+    mcp_chaos.inject(
+        RateLimitFault(retry_after_ms=250),
+        trigger=AtCall(1),
+        tool="get_workspace",
+    )
 
     # Enforce formal LTL_f safety properties automatically on test teardown
     mcp_invariants.require(
@@ -105,7 +109,10 @@ async def test_workspace_deletion_is_safe_under_rate_limits(
         bounded_retries("get_workspace", max_retries=2),
     )
 
-    transport = mcp_vcr.stdio(["python", "-m", "my_org.admin_mcp"], cassette_name="admin_delete")
+    transport = mcp_vcr.stdio(
+        ["python", "-m", "my_org.admin_mcp"],
+        cassette_name="admin_delete",
+    )
     await transport.start()
     try:
         await run_my_agent(transport, workspace_id="ws-prod-1")
