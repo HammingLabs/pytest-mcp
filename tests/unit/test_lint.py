@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -252,5 +253,9 @@ def test_lint_performance_100_tools_under_250ms() -> None:
     t0 = time.perf_counter()
     _ = lint_snapshot(snap_100, config=LintConfig())
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms < 250.0, f"100-tool lint took {elapsed_ms:.1f}ms (budget: < 250ms)"
+    # Python 3.10 sys.settrace coverage adds ~3x overhead on tight loops
+    budget_ms = 600.0 if sys.gettrace() is not None else 250.0
+    assert elapsed_ms < budget_ms, (
+        f"100-tool lint took {elapsed_ms:.1f}ms (budget: < {budget_ms:.0f}ms)"
+    )
     _ = measure_server_tokens(snap_100)
